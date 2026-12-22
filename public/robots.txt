@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-orcin-psi-4rww4qoanj.vercel.app/sitemap.xml
