@@ -68,53 +68,85 @@ export const Contact: React.FC = () => {
     setIsSubmitting(true);
     setSubmissionError('');
 
-    // Backup copy in Firestore. It never blocks the form or decides success.
-    withTimeout(
-      sendMessage({
-        name: sender,
-        email: senderEmail,
-        subject: messageSubject,
-        message: messageBody,
-      }),
-      10000
-    ).catch((err) => console.warn('Backup save failed:', err));
+    let firestoreSaved = false;
+    try {
+      await withTimeout(
+        sendMessage({
+          name: sender,
+          email: senderEmail,
+          subject: messageSubject,
+          message: messageBody,
+        }),
+        8000
+      );
+      firestoreSaved = true;
+    } catch (err) {
+      console.warn('Firestore message save failed:', err);
+    }
+
+    const payload = {
+      name: sender,
+      email: senderEmail,
+      subject: messageSubject,
+      message: messageBody,
+    };
 
     try {
-      const response = await withTimeout(
-        fetch('https://formsubmit.co/ajax/abmueez593@gmail.com', {
+      let emailDelivered = false;
+
+      // Primary: Vercel serverless endpoint (/api/contact)
+      const apiResponse = await withTimeout(
+        fetch('/api/contact', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: sender,
-            email: senderEmail,
-            _subject: `[Portfolio Inquiry] ${messageSubject} - from ${sender}`,
-            message: messageBody,
-            _replyto: senderEmail,
-            _template: 'table',
-            _captcha: 'false',
-          }),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
         }),
         10000
       );
 
-      if (!response.ok) throw new Error(`Email service returned ${response.status}`);
-      const result = await response.json();
-      if (result.success === false || result.success === 'false') {
-        throw new Error(result.message || 'Email service did not accept the message');
+      if (apiResponse.ok) {
+        const apiResult = await apiResponse.json();
+        if (apiResult.ok) {
+          emailDelivered = true;
+        }
+      } else if (apiResponse.status === 404) {
+        // Local Vite dev fallback when /api/contact is not running
+        const fsResponse = await withTimeout(
+          fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              name: sender,
+              email: senderEmail,
+              _subject: `[Portfolio Inquiry] ${messageSubject} - from ${sender}`,
+              message: messageBody,
+              _replyto: senderEmail,
+              _template: 'table',
+            }),
+          }),
+          10000
+        );
+        if (fsResponse.ok) {
+          const fsResult = await fsResponse.json();
+          if (fsResult.success === true || fsResult.success === 'true') {
+            emailDelivered = true;
+          }
+        }
+      }
+
+      if (!emailDelivered && !firestoreSaved) {
+        throw new Error('Could not deliver message via email or database.');
       }
 
       setLastSenderName(sender);
-      setSubmissionChannel('email');
+      setSubmissionChannel(emailDelivered ? 'email' : 'inbox');
       setShowToast(true);
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       console.error('Contact submission error:', err);
       setSubmissionError(
-        'Your message could not be emailed right now. Please email me directly or use WhatsApp instead.'
+        'Email delivery is temporarily unavailable. Please use "Open your email app" or WhatsApp below.'
       );
     } finally {
       setIsSubmitting(false);
@@ -332,9 +364,10 @@ export const Contact: React.FC = () => {
                     <input
                       type="text"
                       required
+                      placeholder="John Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400/60 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60 transition-colors"
                     />
                   </div>
 
@@ -345,9 +378,10 @@ export const Contact: React.FC = () => {
                     <input
                       type="email"
                       required
+                      placeholder="john@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400/60 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60 transition-colors"
                     />
                   </div>
                 </div>
@@ -358,9 +392,10 @@ export const Contact: React.FC = () => {
                   </label>
                   <input
                     type="text"
+                    placeholder="Full-Stack Developer opportunity / Project inquiry"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400/60 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60 transition-colors"
                   />
                 </div>
 
@@ -371,9 +406,10 @@ export const Contact: React.FC = () => {
                   <textarea
                     rows={4}
                     required
+                    placeholder="Hi Abdul, I'd like to discuss..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400/60 transition-colors resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60 transition-colors resize-none"
                   />
                 </div>
 

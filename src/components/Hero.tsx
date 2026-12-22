@@ -65,26 +65,25 @@ export default function Hero({ onOpenCv, avatarUrl }: HeroProps) {
 
             {/* Subtitle — stack on mobile, inline on sm+ */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-lg sm:text-xl md:text-2xl font-semibold text-slate-700 dark:text-slate-200 mb-5">
-              <span>Junior Software Engineer</span>
-              <span className="hidden sm:inline text-sky-500">/</span>
-              <span className="text-sky-700 dark:text-sky-300 sm:text-slate-700 sm:dark:text-slate-200">
-                Full-Stack Developer
+              <span>Full-Stack Developer</span>
+              <span className="hidden sm:inline text-sky-500">•</span>
+              <span className="text-sky-700 dark:text-sky-300 sm:text-slate-600 sm:dark:text-slate-300 text-base sm:text-lg">
+                BSc (Hons) Computer Science
               </span>
             </div>
 
             {/* Bio */}
             <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-6 max-w-xl">
-              Computer Science student at{' '}
+              Computer Science undergraduate at{' '}
               <span className="font-semibold text-slate-900 dark:text-white">
                 Sabaragamuwa University of Sri Lanka
               </span>{' '}
-              with hands-on full-stack development experience from an internship at{' '}
+              with hands-on full-stack experience from an internship at{' '}
               <span className="font-semibold text-slate-900 dark:text-white">
                 Hameedia
               </span>{' '}
-              and{' '}
-              <span className="font-semibold text-sky-700 dark:text-sky-300">independent projects</span>{' '}
-              spanning MERN/MEAN stacks, Next.js, Django, and applied machine learning.
+              and independent projects across{' '}
+              <span className="font-semibold text-sky-700 dark:text-sky-300">Next.js, MERN/PENN stacks, Supabase, and applied ML</span>.
             </p>
 
             {/* Contact Badges — full width stack on mobile */}

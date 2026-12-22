@@ -488,6 +488,7 @@ export const Projects: React.FC = () => {
                       alt={`${project.title} cover`}
                       referrerPolicy="no-referrer"
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/40 to-slate-950/20" />

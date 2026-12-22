@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import Hero from './components/Hero';
-import { About } from './components/About';
-import { Projects } from './components/Projects';
-import { Skills } from './components/Skills';
-import { Experience } from './components/Experience';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
 import { PERSONAL_INFO } from './data';
 import { AuthProvider } from './context/AuthContext';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
@@ -16,7 +10,25 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ThemeMode } from './types';
 export type { ThemeMode };
 
-// Lazy load heavy PDF/Canvas CV Modal to reduce initial bundle size and load time
+// Lazy-load below-the-fold sections and heavy modals for faster First Contentful Paint
+const About = React.lazy(() =>
+  import('./components/About').then((mod) => ({ default: mod.About }))
+);
+const Projects = React.lazy(() =>
+  import('./components/Projects').then((mod) => ({ default: mod.Projects }))
+);
+const Skills = React.lazy(() =>
+  import('./components/Skills').then((mod) => ({ default: mod.Skills }))
+);
+const Experience = React.lazy(() =>
+  import('./components/Experience').then((mod) => ({ default: mod.Experience }))
+);
+const Contact = React.lazy(() =>
+  import('./components/Contact').then((mod) => ({ default: mod.Contact }))
+);
+const Footer = React.lazy(() =>
+  import('./components/Footer').then((mod) => ({ default: mod.Footer }))
+);
 const CvModal = React.lazy(() =>
   import('./components/CvModal').then((mod) => ({ default: mod.CvModal }))
 );
@@ -89,18 +101,22 @@ function PortfolioApp() {
           avatarUrl={avatarUrl}
           onUpdateAvatar={handleUpdateAvatar}
         />
-        <About />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Contact />
+        <React.Suspense fallback={<div className="py-20" />}>
+          <About />
+          <Projects />
+          <Skills />
+          <Experience />
+          <Contact />
+        </React.Suspense>
       </main>
 
-      {/* Glassmorphic Footer */}
-      <Footer
-        onOpenCv={() => setIsCvOpen(true)}
-        avatarUrl={avatarUrl}
-      />
+      {/* Clean Footer */}
+      <React.Suspense fallback={null}>
+        <Footer
+          onOpenCv={() => setIsCvOpen(true)}
+          avatarUrl={avatarUrl}
+        />
+      </React.Suspense>
 
       {/* Interactive CV Modal (Printable & Copyable, loaded on-demand) */}
       <React.Suspense fallback={null}>

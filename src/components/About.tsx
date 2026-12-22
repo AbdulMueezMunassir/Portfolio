@@ -21,33 +21,23 @@ export const About: React.FC = () => {
   const engineeringPillars = [
     {
       icon: <Layers className="w-5 h-5 text-cyan-400" />,
-      title: 'System & DB Architecture',
-      description: 'Designing normalized relational and NoSQL schemas, indexed queries, RESTful API contracts, and robust state management pipelines.',
-    },
-    {
-      icon: <Layers className="w-5 h-5 text-cyan-400" />,
-      title: 'End-to-End Ownership',
-      description: 'Comfortable handling full lifecycles from database modeling and normalized schemas to scalable REST APIs and reactive web interfaces.',
+      title: 'End-to-End Full-Stack',
+      description: 'Owning features from PostgreSQL/MongoDB schema design and REST APIs to responsive Next.js & React frontends.',
     },
     {
       icon: <Radio className="w-5 h-5 text-sky-400" />,
-      title: 'Real-Time Systems',
-      description: 'Experience building real-time event broadcasting channels and state synchronization using Socket.io and WebSockets for active workflows.',
+      title: 'Real-Time & Auth Systems',
+      description: 'Building secure JWT & Supabase authentication, protected routes, Zustand state, and Socket.io live updates.',
     },
     {
       icon: <Brain className="w-5 h-5 text-indigo-400" />,
-      title: 'Data-Driven & ML',
-      description: 'Proficiency in data manipulation with Pandas & NumPy, building supervised regression models with Scikit-learn, and interactive apps in Streamlit.',
+      title: 'Applied ML & Data',
+      description: 'Data cleaning, feature engineering, and regression modeling with Python, Pandas, Scikit-learn, and Streamlit.',
     },
     {
       icon: <Database className="w-5 h-5 text-emerald-400" />,
-      title: 'Production Workflows',
-      description: 'Practical industry experience from Hameedia, building production-grade web applications in cross-functional teams with Git & agile routines.',
-    },
-    {
-      icon: <Cpu className="w-5 h-5 text-amber-400" />,
-      title: 'Systems & Hardware Sync',
-      description: 'Engineering standalone desktop utilities with Tkinter, SQLite3 transactional audit logs, ReportLab PDF tickets, and thermal printer pipelines.',
+      title: 'Production & DevOps',
+      description: 'Industry experience at Hameedia delivering PHP/MySQL retail systems, plus AWS, Docker, and Sentry monitoring.',
     },
   ];
 

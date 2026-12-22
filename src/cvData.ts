@@ -6,7 +6,7 @@ export const CV_FILE_NAME = 'Abdul_Mueez_CV.pdf';
 
 export const CV_HEADER = {
   name: 'ABDUL MUEEZ',
-  headline: 'Junior Software Engineer | Full-Stack Developer',
+  headline: 'Full-Stack Developer',
   location: 'Beruwala, Sri Lanka',
   phone: '+94 76 172 2165',
   email: 'abmueez593@gmail.com',
@@ -16,12 +16,12 @@ export const CV_HEADER = {
 };
 
 export const CV_SUMMARY =
-  'Computer Science undergraduate (BSc Hons, Sabaragamuwa University of Sri Lanka) with hands-on full-stack development experience from an internship at Hameedia and independent projects across Next.js, the MERN/MENN/PENN stacks, and applied machine learning. Comfortable owning a feature end-to-end, from database schema and REST APIs to responsive, real-time frontends, using TypeScript, PHP, MySQL, PostgreSQL, Prisma, Node.js, Express, MongoDB, React and Angular. Recently extended this into authentication, error monitoring, and data-driven applications with Supabase, Sentry, Python and Scikit-learn, plus cloud/DevOps tooling with AWS and Docker. Looking for a junior software engineering role to keep building practical, scalable products.';
+  'Computer Science undergraduate (BSc Hons, Sabaragamuwa University of Sri Lanka) with hands-on full-stack development experience from an internship at Hameedia and independent projects across Next.js, the MERN/MENN/PENN stacks, and applied machine learning. Comfortable owning a feature end-to-end, from database schema and REST APIs to responsive, real-time frontends, using TypeScript, PHP, MySQL, PostgreSQL, Prisma, Node.js, Express, MongoDB, React and Angular. Recently extended this into authentication, error monitoring, and data-driven applications with Supabase, Sentry, Python and Scikit-learn, plus cloud/DevOps tooling with AWS and Docker. I am eager to join a team as a Full-Stack Developer, where I can take ownership of features from idea to production and build practical, scalable products that people actually use.';
 
 export const CV_SKILLS: { label: string; items: string }[] = [
   { label: 'Languages', items: 'TypeScript, JavaScript, Python, Java, PHP, C, C#' },
-  { label: 'Frontend', items: 'Next.js, React.js, Angular, HTML5, CSS3, Tailwind CSS, Zustand' },
-  { label: 'Backend', items: 'Node.js, Express.js, Django, Laravel, REST APIs, JWT, Socket.io, Zod' },
+  { label: 'Frontend', items: 'Next.js, React.js, HTML5, CSS3, Tailwind CSS, Zustand' },
+  { label: 'Backend', items: 'Node.js, Express.js, Laravel, REST APIs, JWT, Socket.io, Zod' },
   { label: 'Database & ORM', items: 'MySQL, PostgreSQL, MongoDB, Prisma, Supabase' },
   { label: 'ML / Data', items: 'Python, Pandas, NumPy, Scikit-learn, Streamlit' },
   { label: 'DevOps & Monitoring', items: 'AWS, Docker, Sentry' },

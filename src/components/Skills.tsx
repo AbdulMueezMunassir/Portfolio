@@ -197,59 +197,6 @@ export const Skills: React.FC = () => {
           </div>
         </div>
 
-        {/* Core Engineering Pillars Showcase */}
-        <div className="mb-14">
-          <div className="flex items-center gap-2 mb-4">
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-              Core Engineering Pillars & Architectures
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {EXPERTISE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="glass-panel p-5 sm:p-6 rounded-3xl border border-white/10 hover:border-cyan-400/30 transition-all duration-300 relative group overflow-hidden"
-              >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-2xl bg-slate-900/90 border border-white/10 group-hover:scale-110 transition-transform">
-                      {pillar.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
-                        {pillar.title}
-                      </h4>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">{pillar.role}</p>
-                    </div>
-                  </div>
-                  <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${pillar.badgeColor} shrink-0`}
-                  >
-                    {pillar.badge}
-                  </span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-                  {pillar.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
-                  {pillar.keyTechs.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-slate-900/60 border border-white/5 text-[11px] font-medium text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Domain Filter Tabs */}
         <div className="mb-8">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">

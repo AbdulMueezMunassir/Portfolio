@@ -73,45 +73,45 @@
   }
 }
 
-/* Glassmorphism primitives */
+/* Glassmorphism primitives - lightweight blur for fast 60fps rendering */
 .glass-panel {
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-panel-subtle {
   background: var(--bg-card-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-nav {
   background: var(--nav-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-card-interactive {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
 }
 
 .glass-card-interactive:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--border-accent);
-  box-shadow: 0 20px 35px -10px var(--accent-glow), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 28px -8px var(--accent-glow), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Subtle glowing backdrop orbs */
