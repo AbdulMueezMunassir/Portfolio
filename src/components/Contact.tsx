@@ -111,26 +111,30 @@ export const Contact: React.FC = () => {
         }
       } else if (apiResponse.status === 404 || apiResponse.status === 502) {
         // Fallback to browser-origin FormSubmit when /api/contact is unavailable or unconfigured
-        const fsResponse = await withTimeout(
-          fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              name: sender,
-              email: senderEmail,
-              _subject: `[Portfolio Inquiry] ${messageSubject} - from ${sender}`,
-              message: messageBody,
-              _replyto: senderEmail,
-              _template: 'table',
+        try {
+          const fsResponse = await withTimeout(
+            fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                name: sender,
+                email: senderEmail,
+                _subject: `[Portfolio Inquiry] ${messageSubject} - from ${sender}`,
+                message: messageBody,
+                _replyto: senderEmail,
+                _template: 'table',
+              }),
             }),
-          }),
-          10000
-        );
-        if (fsResponse.ok) {
-          const fsResult = await fsResponse.json();
-          if (fsResult.success === true || fsResult.success === 'true') {
-            emailDelivered = true;
+            7000
+          );
+          if (fsResponse.ok) {
+            const fsResult = await fsResponse.json();
+            if (fsResult.success === true || fsResult.success === 'true') {
+              emailDelivered = true;
+            }
           }
+        } catch (fsErr) {
+          console.warn('FormSubmit fallback failed:', fsErr);
         }
       }
 

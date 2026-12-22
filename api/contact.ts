@@ -100,11 +100,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }
   }
 
-  // 3. FormSubmit fallback (requires one-time activation email click in abmueez593@gmail.com)
+  // 3. FormSubmit fallback (with 6s timeout so serverless never hangs)
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
     const origin = (req.headers.origin as string) || 'https://portfolio-orcin-psi-4rww4qoanj.vercel.app';
     const fsRes = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
       method: 'POST',
+      signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
@@ -120,6 +123,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         _template: 'table',
       }),
     });
+    clearTimeout(timer);
 
     const fsJson = (await fsRes.json()) as { success?: boolean | string; message?: string };
     const isOk = fsRes.ok && (fsJson.success === true || fsJson.success === 'true');
@@ -129,10 +133,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     return sendJson(res, 502, {
       ok: false,
-      error: fsJson.message || 'Email service needs activation or could not deliver.',
+      error: fsJson.message || 'Email service needs WEB3FORMS_ACCESS_KEY or FormSubmit activation.',
     });
   } catch (err) {
     console.error('FormSubmit fallback failed:', err);
-    return sendJson(res, 502, { ok: false, error: 'Email delivery failed.' });
+    return sendJson(res, 502, {
+      ok: false,
+      error: 'Email service unavailable. Configure WEB3FORMS_ACCESS_KEY in Vercel.',
+    });
   }
 }
