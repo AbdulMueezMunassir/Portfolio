@@ -347,19 +347,7 @@ export const EDUCATION: EducationItem[] = [
     degree: 'BSc (Hons) in Computer Science and Technology',
     institution: 'Sabaragamuwa University of Sri Lanka',
     period: '2022 — 2026',
-    details: 'Rigorous coursework in Data Structures & Algorithms, Object-Oriented Software Design, Database Management Systems, Computer Networks, Operating Systems, Web Technologies, and Machine Learning.',
-  },
-  {
-    id: 'gce-al',
-    degree: 'G.C.E. Advanced Level (Physical Science Stream)',
-    institution: 'Ministry of Education, Sri Lanka',
-    period: '2020',
-    details: 'Physical Science stream specialization.',
-    results: [
-      { subject: 'Combined Mathematics', grade: 'B' },
-      { subject: 'Chemistry', grade: 'C' },
-      { subject: 'Physics', grade: 'S' },
-    ],
+    details: 'Coursework in Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Web Technologies, and Machine Learning.',
   },
 ];
 
@@ -368,9 +356,9 @@ export const REFERENCES = [
     name: 'Prof. (Dr.) R.M. Kapila Tharanga Rathnayaka',
     title: 'Dean, Faculty of Applied Sciences',
     institution: 'Sabaragamuwa University of Sri Lanka',
-    qualifications: 'B.Sc. Special (Math. & Stat.) (Ruhuna), M.Sc. (Industrial Mathematics) (USJ), M.Sc. (Statistics) (WHUT, China), Ph.D. (Applied Statistics) (WHUT, China)',
-    phone: '+94 71 632 4516',
-    emails: ['kapilar@appsc.sab.ac.lk', 'kapila.tr@gmail.com'],
+    qualifications: '',
+    phone: '',
+    emails: ['kapilar@appsc.sab.ac.lk'],
   },
 ];
 

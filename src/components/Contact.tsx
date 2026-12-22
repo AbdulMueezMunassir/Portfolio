@@ -109,8 +109,8 @@ export const Contact: React.FC = () => {
         if (apiResult.ok) {
           emailDelivered = true;
         }
-      } else if (apiResponse.status === 404) {
-        // Local Vite dev fallback when /api/contact is not running
+      } else if (apiResponse.status === 404 || apiResponse.status === 502) {
+        // Fallback to browser-origin FormSubmit when /api/contact is unavailable or unconfigured
         const fsResponse = await withTimeout(
           fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
             method: 'POST',

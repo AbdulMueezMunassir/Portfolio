@@ -280,15 +280,21 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
               <p className="text-slate-700">
                 {CV_REFERENCE.title}, {CV_REFERENCE.institution}
               </p>
-              <p className="text-slate-600 text-[11px] leading-snug mt-0.5">
-                {CV_REFERENCE.qualifications}
-              </p>
+              {CV_REFERENCE.qualifications && (
+                <p className="text-slate-600 text-[11px] leading-snug mt-0.5">
+                  {CV_REFERENCE.qualifications}
+                </p>
+              )}
               <p className="text-[11px] text-slate-700 mt-1">
-                <span>Mobile: </span>
-                <a href={`tel:${CV_REFERENCE.phone}`} className="hover:underline text-slate-900 font-medium">
-                  {CV_REFERENCE.phone}
-                </a>
-                <span className="mx-1.5 text-slate-400">|</span>
+                {CV_REFERENCE.phone && (
+                  <>
+                    <span>Mobile: </span>
+                    <a href={`tel:${CV_REFERENCE.phone}`} className="hover:underline text-slate-900 font-medium">
+                      {CV_REFERENCE.phone}
+                    </a>
+                    <span className="mx-1.5 text-slate-400">|</span>
+                  </>
+                )}
                 <span>Email: </span>
                 {CV_REFERENCE.emails.map((email, i) => (
                   <React.Fragment key={email}>

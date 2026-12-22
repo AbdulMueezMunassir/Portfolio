@@ -126,14 +126,16 @@ export const CV_EDUCATION = [
     period: '2022 – 2026',
     detail: 'Sabaragamuwa University of Sri Lanka',
   },
-  {
-    title: 'G.C.E. Advanced Level – Physical Science Stream',
-    period: '2020',
-    detail: 'Combined Maths: B, Chemistry: C, Physics: S',
-  },
 ];
 
-export const CV_REFERENCE = REFERENCES[0];
+export const CV_REFERENCE = {
+  name: 'Prof. (Dr.) R.M. Kapila Tharanga Rathnayaka',
+  title: 'Dean, Faculty of Applied Sciences',
+  institution: 'Sabaragamuwa University of Sri Lanka',
+  qualifications: '',
+  phone: '',
+  emails: ['kapilar@appsc.sab.ac.lk'],
+};
 
 /** Plain-text version used by the "Copy Text" button. */
 export function buildCvText(): string {
@@ -148,16 +150,13 @@ export function buildCvText(): string {
   return [
     h.name,
     h.headline,
-    `${h.location} | ${h.phone} | ${h.email} | LinkedIn: ${h.linkedin} | GitHub: ${h.github} | Portfolio: ${h.portfolio}`,
+    `${h.email} | LinkedIn: ${h.linkedin} | GitHub: ${h.github} | Portfolio: ${h.portfolio}`,
     '',
     'PROFESSIONAL SUMMARY',
     CV_SUMMARY,
     '',
     'TECHNICAL SKILLS',
     ...CV_SKILLS.map((s) => `${s.label}: ${s.items}`),
-    '',
-    'WORK EXPERIENCE',
-    ...CV_EXPERIENCE.map(entry),
     '',
     'PROJECTS',
     CV_PROJECTS.map(entry).join('\n\n'),
@@ -167,8 +166,6 @@ export function buildCvText(): string {
     '',
     'REFERENCES',
     CV_REFERENCE.name,
-    `${CV_REFERENCE.title}, ${CV_REFERENCE.institution}`,
-    CV_REFERENCE.qualifications,
-    `Mobile: ${CV_REFERENCE.phone} | Email: ${CV_REFERENCE.emails.join(', ')}`,
+    `${CV_REFERENCE.title}, ${CV_REFERENCE.institution} | Email: ${CV_REFERENCE.emails[0]}`,
   ].join('\n');
 }
