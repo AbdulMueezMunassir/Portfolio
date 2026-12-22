@@ -20,8 +20,8 @@ export const CV_SUMMARY =
 
 export const CV_SKILLS: { label: string; items: string }[] = [
   { label: 'Languages', items: 'TypeScript, JavaScript, Python, Java, PHP, C, C#' },
-  { label: 'Frontend', items: 'Next.js, React.js, HTML5, CSS3, Tailwind CSS, Zustand' },
-  { label: 'Backend', items: 'Node.js, Express.js, Laravel, REST APIs, JWT, Socket.io, Zod' },
+  { label: 'Frontend', items: 'Next.js, React.js, Angular, HTML5, CSS3, Tailwind CSS, Zustand' },
+  { label: 'Backend', items: 'Node.js, Express.js, Django, Laravel, REST APIs, JWT, Socket.io, Zod' },
   { label: 'Database & ORM', items: 'MySQL, PostgreSQL, MongoDB, Prisma, Supabase' },
   { label: 'ML / Data', items: 'Python, Pandas, NumPy, Scikit-learn, Streamlit' },
   { label: 'DevOps & Monitoring', items: 'AWS, Docker, Sentry' },
@@ -43,7 +43,7 @@ export interface CvEntry {
 export const CV_EXPERIENCE: CvEntry[] = [
   {
     title: 'Full-Stack Developer Intern – Hameedia (Private) Limited',
-    period: 'April 2026',
+    period: 'May 2026',
     bullets: [
       'Developed a PHP & MySQL Order Management System connecting the Head Office and branches to streamline order creation, tracking, and fulfillment across retail operations.',
       'Designed relational database schemas and RESTful endpoints in PHP to support real-time order status updates across multiple branch locations.',
@@ -150,13 +150,16 @@ export function buildCvText(): string {
   return [
     h.name,
     h.headline,
-    `${h.email} | LinkedIn: ${h.linkedin} | GitHub: ${h.github} | Portfolio: ${h.portfolio}`,
+    `${h.phone} | ${h.email} | LinkedIn: ${h.linkedin} | GitHub: ${h.github} | Portfolio: ${h.portfolio}`,
     '',
     'PROFESSIONAL SUMMARY',
     CV_SUMMARY,
     '',
     'TECHNICAL SKILLS',
     ...CV_SKILLS.map((s) => `${s.label}: ${s.items}`),
+    '',
+    'WORK EXPERIENCE',
+    ...CV_EXPERIENCE.map(entry),
     '',
     'PROJECTS',
     CV_PROJECTS.map(entry).join('\n\n'),

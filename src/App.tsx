@@ -80,8 +80,8 @@ function PortfolioApp() {
   };
 
   return (
-    <div className="min-h-screen bg-(--bg-canvas) text-(--text-primary) relative selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-500">
-      {/* Dynamic animated ambient background */}
+    <div className="min-h-screen isolate bg-(--bg-canvas) text-(--text-primary) relative selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-500">
+      {/* Dynamic Atomic ambient background */}
       <AnimatedBackground theme={theme} />
 
       {/* Navigation Header */}
@@ -95,7 +95,7 @@ function PortfolioApp() {
       />
 
       {/* Main Content */}
-      <main>
+      <main className="relative z-10">
         <Hero
           onOpenCv={() => setIsCvOpen(true)}
           avatarUrl={avatarUrl}

@@ -145,10 +145,10 @@ export default function Hero({ onOpenCv, avatarUrl }: HeroProps) {
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm sm:text-base hover:opacity-90 transition shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-sky-500 text-white font-semibold text-sm sm:text-base hover:opacity-90 transition shrink-0 shadow-md"
                   aria-label="Contact"
                 >
-                  <Send className="w-4 h-4 shrink-0" />
+                  <Send className="w-4 h-4 shrink-0 text-white" />
                 </a>
               </div>
             </div>

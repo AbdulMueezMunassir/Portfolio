@@ -13,15 +13,15 @@ interface AnimatedBackgroundProps {
 export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ theme }) => {
   const isLight = theme === 'clean-light';
 
-  const orbitStroke = isLight ? 'rgba(14, 165, 233, 0.18)' : 'rgba(56, 189, 248, 0.16)';
-  const orbitStrokeSecondary = isLight ? 'rgba(99, 102, 241, 0.14)' : 'rgba(34, 211, 238, 0.12)';
+  const orbitStroke = isLight ? 'rgba(2, 132, 199, 0.28)' : 'rgba(56, 189, 248, 0.24)';
+  const orbitStrokeSecondary = isLight ? 'rgba(79, 70, 229, 0.22)' : 'rgba(34, 211, 238, 0.18)';
   const nodeColor = isLight ? '#0284c7' : '#38bdf8';
   const nodeSecondary = isLight ? '#4f46e5' : '#22d3ee';
 
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 -z-20 overflow-hidden pointer-events-none select-none"
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none"
     >
       {/* Top ambient radial glow */}
       <div

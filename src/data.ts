@@ -269,6 +269,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: 'Node.js', level: 'Advanced', highlight: true },
       { name: 'Express.js', level: 'Advanced', highlight: true },
+      { name: 'Django', level: 'Advanced', highlight: true },
       { name: 'Laravel', level: 'Intermediate', highlight: true },
       { name: 'REST APIs', level: 'Advanced', highlight: true },
       { name: 'JWT', level: 'Advanced', highlight: true },
@@ -326,7 +327,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'hameedia-internship',
     role: 'Full-Stack Developer Intern',
     company: 'Hameedia (Private) Limited',
-    period: 'April 2026',
+    period: 'May 2026',
     location: 'Sri Lanka',
     type: 'Industry Internship',
     highlights: [
